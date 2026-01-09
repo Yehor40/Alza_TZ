@@ -4,7 +4,6 @@ using Alza_TZ.Models;
 using AutoMapper;
 using AutoMapper.QueryableExtensions;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Logging;
 
 namespace Alza_TZ.Servises;
 
