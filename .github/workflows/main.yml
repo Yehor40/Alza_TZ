@@ -10,6 +10,17 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
+    # This spins up a real SQL Server for your DB Tests
+    services:
+      sqlserver:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: Y
+          SA_PASSWORD: MyStrong@Pass123
+          MSSQL_PID: Express
+        ports:
+          - 1433:1433
+
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
@@ -18,6 +29,12 @@ jobs:
       uses: actions/setup-dotnet@v4
       with:
         dotnet-version: '8.0.x'
+
+    # Step to create the .env file dynamically for the runner
+    - name: Create .env file
+      run: |
+        echo "ConnectionStrings__DefaultConnection=Server=localhost;Database=Products;User Id=sa;Password=MyStrong@Pass123;TrustServerCertificate=True" > Alza_TZ/.env
+      # Note: Ensure the path 'Alza_TZ/.env' matches where your TestHelper looks for it.
 
     - name: Restore dependencies
       run: dotnet restore
