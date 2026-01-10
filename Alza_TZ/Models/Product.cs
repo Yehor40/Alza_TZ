@@ -5,7 +5,6 @@ namespace Alza_TZ.Models;
 /// <summary>
 /// Represents a product in the system
 /// </summary>
- 
 public class Product
 {
     /// <summary>

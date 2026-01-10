@@ -1,8 +1,7 @@
-using Alza_TZ.Controllers;
+using Alza_TZ.Controllers.v2;
 using Alza_TZ.Data;
 using Alza_TZ.DTOs;
 using Alza_TZ.Mappings;
-using Alza_TZ.Models;
 using Alza_TZ.Servises;
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
@@ -10,9 +9,9 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
 using Xunit;
 
-namespace Alza_TZ.Tests;
+namespace Alza_TZ.Tests.Integration.v2;
 
-public class ProductControllerDbTests: IDisposable
+public class ProductControllerDbTests : IDisposable
 {
     private readonly IProductServise _servise;
     private readonly ProductsController _controller;
@@ -39,51 +38,26 @@ public class ProductControllerDbTests: IDisposable
         _mapper = mappingConfig.CreateMapper();
         _servise = new ProductServise(_context,_mapper,NullLogger<ProductServise>.Instance);
         _controller = new ProductsController(_servise);
-
     }
+
     //get all products paginated test
     [Fact]
-    public async Task GetAllProductsTestRealDB()
+    public async Task  GetAllProductsPaginatedTestRealDB()
     {
-        var result = await _controller.GetAllProducts();
+        int page = 1;
+        int pageSize = 10;
+        var result = await _controller.GetAllProductsPaginated(page, pageSize);
+
         // Assert
         var okResult = Assert.IsType<OkObjectResult>(result);
-        var products = Assert.IsType<List<ProductResponse>>(okResult.Value);
-        Assert.Equal(10,products.Count());
-    }
-    // get product by id test
-    [Fact]
-    public async Task GetProductById()
-    {
-        var result = await _controller.GetProductById(1);
+        var returnedProducts = Assert.IsType<PagedResult<ProductResponse>>(okResult.Value);
 
-        var okResult = Assert.IsType<OkObjectResult>(result);
-        var returnedProduct = Assert.IsType<ProductResponse>(okResult.Value);
-        Assert.Equal(1, returnedProduct.Id);
-    }
-    //product got by id not exists test
-    [Fact]
-    public async Task GetProductByIdNotExist()
-    {
-        var result = await _controller.GetProductById(99);
+        var products = returnedProducts.Items;
 
-        Assert.IsType<NotFoundResult>(result);
+        Assert.Equal(pageSize, products.Count());
     }
-    //update description test
-    [Fact]
-    public async Task UpdateProductDescription()
-    {
-        int id = 1;
-        CancellationToken ct = new CancellationToken();
-        var newDescription = new DescriptionUpdateRequest()
-        {
-            Description = "why do people leave your company?"
-        };
 
-        var result = await _controller.UpdateProductDescription( id,newDescription,ct);
 
-        Assert.IsType<OkResult>(result); 
-    }
     public void Dispose()
     {
         _context.Dispose();

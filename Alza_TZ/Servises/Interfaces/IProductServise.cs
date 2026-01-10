@@ -8,5 +8,5 @@ public interface IProductServise
     Task<List<ProductResponse>> GetAllProductsAsync();
     Task<PagedResult<ProductResponse>> GetAllProductsPaginatedAsync(int pageNumber, int pageSize);
     Task<ProductResponse?> GetProductByIdAsync(int id);
-    Task UpdateDescriptionAsync(int id, DescriptionUpdateRequest desc,CancellationToken cancellationToken);
+    Task UpdateDescriptionAsync(int id, DescriptionUpdateRequest desc, CancellationToken cancellationToken);
 }

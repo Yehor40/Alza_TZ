@@ -1,21 +1,21 @@
-using Alza_TZ.Controllers;
+using Alza_TZ.Controllers.v2;
 using Alza_TZ.DTOs;
 using Alza_TZ.Servises;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
 using Xunit;
 
-namespace Alza_TZ.Tests;
+namespace Alza_TZ.Tests.Unit.v2;
 
-public class ProductController2Tests
+public class ProductControllerTests
 {
     private readonly Mock<IProductServise> _mockService;
-    private readonly Products2Controller _controller;
+    private readonly ProductsController _controller;
 
-    public ProductController2Tests()
+    public ProductControllerTests()
     {
         _mockService = new Mock<IProductServise>();
-        _controller = new Products2Controller(_mockService.Object);
+        _controller = new ProductsController(_mockService.Object);
     }
     //get all products paginated test
     [Fact]

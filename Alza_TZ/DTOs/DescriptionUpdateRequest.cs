@@ -4,5 +4,4 @@ namespace Alza_TZ.DTOs;
 public class DescriptionUpdateRequest
 {
     public string Description { get; set; } = string.Empty;
-
 }

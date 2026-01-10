@@ -1,12 +1,11 @@
-using Alza_TZ.Controllers;
+using Alza_TZ.Controllers.v1;
 using Alza_TZ.DTOs;
-using Alza_TZ.Models;
 using Alza_TZ.Servises;
 using Microsoft.AspNetCore.Mvc;
 using Moq;
 using Xunit;
 
-namespace Alza_TZ.Tests;
+namespace Alza_TZ.Tests.Unit.v1;
 public class ProductControllerTests
 {
     private readonly Mock<IProductServise> _mockService;
