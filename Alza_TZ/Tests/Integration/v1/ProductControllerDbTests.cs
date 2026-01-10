@@ -9,6 +9,8 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging.Abstractions;
 using Xunit;
 
+[assembly: CollectionBehavior(DisableTestParallelization = true)]
+
 namespace Alza_TZ.Tests.Integration.v1;
 
 public class ProductControllerDbTests: IDisposable
@@ -29,6 +31,8 @@ public class ProductControllerDbTests: IDisposable
             .Options;
 
         _context = new ProductsContext(options);
+        
+        _context.Database.EnsureCreated();
         
         var mappingConfig = new MapperConfiguration(mc =>
         {
