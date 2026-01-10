@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Alza_TZ.Servises;
 
-public class ProductServise:IProductServise
+public class ProductServise : IProductServise
 {
     private readonly ProductsContext _context;
     private readonly IMapper _mapper;
@@ -40,17 +40,18 @@ public class ProductServise:IProductServise
     {
         try
         {
-            _logger.LogInformation("Retrieving paginated products - Page: {PageNumber}, PageSize: {PageSize}", pageNumber, pageSize);
-            
-            var totalItems = await _context.Products.CountAsync(); 
-        
+            _logger.LogInformation("Retrieving paginated products - Page: {PageNumber}, PageSize: {PageSize}",
+                pageNumber, pageSize);
+
+            var totalItems = await _context.Products.CountAsync();
+
             var products = await _context.Products
                 .Skip((pageNumber - 1) * pageSize)
                 .Take(pageSize)
                 .ProjectTo<ProductResponse>(_mapper.ConfigurationProvider) // Faster than manual mapping
                 .ToListAsync();
 
-            _logger.LogInformation("Successfully retrieved {Count} products (Page {PageNumber} of {TotalPages})", 
+            _logger.LogInformation("Successfully retrieved {Count} products (Page {PageNumber} of {TotalPages})",
                 products.Count, pageNumber, (int)Math.Ceiling(totalItems / (double)pageSize));
 
             return new PagedResult<ProductResponse>
@@ -63,7 +64,8 @@ public class ProductServise:IProductServise
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Error occurred while retrieving paginated products - Page: {PageNumber}, PageSize: {PageSize}", 
+            _logger.LogError(ex,
+                "Error occurred while retrieving paginated products - Page: {PageNumber}, PageSize: {PageSize}",
                 pageNumber, pageSize);
             throw;
         }
@@ -74,7 +76,7 @@ public class ProductServise:IProductServise
         try
         {
             var product = await _context.Products.FindAsync(id);
-            return _mapper.Map<ProductResponse>(product);  
+            return _mapper.Map<ProductResponse>(product);
         }
         catch (Exception ex)
         {
@@ -104,7 +106,8 @@ public class ProductServise:IProductServise
         }
         catch (DbUpdateException ex)
         {
-            _logger.LogError(ex, "Database error occurred while updating product description - ProductId: {ProductId}", id);
+            _logger.LogError(ex, "Database error occurred while updating product description - ProductId: {ProductId}",
+                id);
             throw;
         }
         catch (Exception ex)

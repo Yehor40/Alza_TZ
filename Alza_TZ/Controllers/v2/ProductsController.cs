@@ -2,7 +2,8 @@ using Alza_TZ.Servises;
 using Asp.Versioning;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Alza_TZ.Controllers;
+namespace Alza_TZ.Controllers.v2;
+
 /// <summary>
 /// Controller for managing products with pagination support.
 /// </summary>
@@ -13,14 +14,15 @@ namespace Alza_TZ.Controllers;
 [ApiController]
 [Route("api/v{version:apiVersion}/[controller]")]
 [ApiVersion("2.0")]
-public class Products2Controller : ControllerBase
+public class ProductsController : ControllerBase
 {
     private readonly IProductServise _service;
 
-    public Products2Controller(IProductServise service)
+    public ProductsController(IProductServise service)
     {
         _service = service;
     }
+
     //v2
     /// <summary>
     /// Retrieves a paginated list of products.
@@ -33,9 +35,9 @@ public class Products2Controller : ControllerBase
     /// <response code="200">Returns the paginated list of products.</response>
     [HttpGet]
     [MapToApiVersion("2.0")]
-    public async Task<IActionResult> GetAllProductsPaginated(int page = 1,int pageSize=10)
+    public async Task<IActionResult> GetAllProductsPaginated(int page = 1, int pageSize = 10)
     {
-        var products = await _service.GetAllProductsPaginatedAsync(page,pageSize);
+        var products = await _service.GetAllProductsPaginatedAsync(page, pageSize);
 
         return Ok(products);
     }

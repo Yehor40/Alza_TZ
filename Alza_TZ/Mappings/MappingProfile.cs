@@ -4,11 +4,11 @@ using AutoMapper;
 
 namespace Alza_TZ.Mappings;
 
-public class MappingProfile: Profile
+public class MappingProfile : Profile
 {
     public MappingProfile()
     {
-            CreateMap<Product, ProductResponse>();
-            CreateMap<DescriptionUpdateRequest, Product>();
+        CreateMap<Product, ProductResponse>();
+        CreateMap<DescriptionUpdateRequest, Product>();
     }
 }

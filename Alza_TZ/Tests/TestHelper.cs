@@ -18,6 +18,7 @@ public static class TestHelper
                 envPath = testPath;
                 break;
             }
+
             currentPath = Directory.GetParent(currentPath)?.FullName;
         }
 
