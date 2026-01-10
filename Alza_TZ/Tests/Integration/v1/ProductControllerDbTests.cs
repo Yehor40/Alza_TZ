@@ -30,6 +30,8 @@ public class ProductControllerDbTests: IDisposable
 
         _context = new ProductsContext(options);
         
+        _context.Database.EnsureCreated();
+        
         var mappingConfig = new MapperConfiguration(mc =>
         {
             mc.AddProfile(new MappingProfile()); 
