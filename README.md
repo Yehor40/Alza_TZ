@@ -81,3 +81,7 @@ The solution contains:
 To run all tests:
 
 `dotnet test`
+
+##CI
+
+Worker for build is also present
