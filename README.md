@@ -82,6 +82,6 @@ To run all tests:
 
 `dotnet test`
 
-##CI
+## CI
 
 Worker for build is also present
